@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        .wrapper {
+            max-width: 800px;
+            /* background-color: red; */
+            border: 2px solid gray;
+            height: 50vh;
+            margin-left: auto;
+            margin-right: auto;
+            margin-top: 100px;
+            padding: 50px;
+        }
+
+
+        .header h1 {
+            text-align: center;
+            font-size: 25px;
+        }
+
+
+        .btn2 {
+            border: none;
+            color: white;
+            background-color: green;
+            padding: 7px 20px;
+            border-radius: 4px;
+        }
+
+        .btn1 {
+            border: none;
+            color: white;
+            background-color: blue;
+            padding: 7px 20px;
+            border-radius: 4px;
+        }
+
+        #navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            border: none;
+            color: white;
+            background-color: aqua;
+            padding: 7px 20px;
+            width: 100%;
+            border-radius: 4px;
+
+        }
+
+        .wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        #score {
+            color: green;
+        }
+
+        .question-container {
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="header">
+            <h1>QUIZ APPLICATION</h1>
+        </div>
+        <p id="score"></p>
+        <p id="remaining-questions"></p>
+        <div id="quiz-container"></div>
+        <div id="navigation">
+            <button onclick="prevButton()" class="btn2">Previous</button>
+            <button onclick="nextButton()" class="btn1">Next</button>
+        </div>
+        <div class="wrap">
+            <button onclick="submitQuiz()" class="btn">Submit</button>
+        </div>
+
+    </div>
+</body>
+<script>
+
+    let question1 = {
+        question: 'The money market equilibrium is defined as',
+        Option: ['when the demand and supply of money are equal', 'when demand is greater than supply of money', ' when demand is less than supply of money', 'when supply is greater than demand for money'],
+        answer: 'when the demand and supply of money are equal'
+    }
+
+    let question2 = {
+        question: 'An economic condition in which much reduced economic activity co-exists with inflation is referred to as',
+        Option: ['stagflation', 'inflationary spiral', 'slump inflation', 'inflationary gap'],
+        answer: 'stagflation'
+    }
+
+    let question3 = {
+        question: 'The form of government headed by a king is',
+        Option: ['monarchy', 'presidentialism', 'fascism', 'republicanism'],
+        answer: 'monarchy'
+    }
+
+    let question4 = {
+        question: 'Citizens exercise their sovereignty by',
+        Option: ['attending political rallies', 'voting at elections', ' registration to vote', ' their right to sue the state'],
+        answer: 'voting at elections'
+    }
+
+    let question5 = {
+        question: "This question is based on THE LION AND THE JEWEL. Which character may be an allegory of Nigeria itself? ",
+        Option: ['Baroka', 'Sadiku', 'lakunle', 'Sidi'],
+        answer: 'Baroka'
+    }
+    let question6 = {
+        question: "This question is based on THE LION AND THE JEWEL. In the play, the jewel of Ilujinle is",
+        Option: ['Sadiku', 'Baroka', 'Lakunle', 'sidi'],
+        answer: 'sidi'
+    }
+    let arrayQuestions = [];
+    arrayQuestions.push(question1, question2, question3, question4, question5, question6);
+    // console.log(arrayQuestions[Option]);
+
+
+    let questionNumber = 0; // this is to make it easier to use ++ to show the number of questions
+
+    //declare an  empty array that will hold questions
+    let userAnswers = [];
+    //use an array to loop through the index
+    for (let index = 0; index < arrayQuestions.length; index++) {
+        userAnswers[index] = '';
+
+    }
+
+    function showQuestion() {
+        let quizBox = document.getElementById('quiz-container');
+        quizBox.innerHTML = ''; //to clear the firt input after clicking next
+
+        let questions = arrayQuestions[questionNumber];
+        // let options = arrayQuestions[QuestionNumber].option;
+        questionBox = document.createElement('div');
+        questionBox.className = 'question-container';
+        questionBox.innerHTML = `<p><strong> ${questionNumber + 1} . ${questions.question}<strong><p>`;
+
+        for (let index = 0; index < questions.Option.length; index++) {
+            const option = questions.Option[index];
+            // console.log(element);
+
+        const checked = userAnswers[questionNumber] === option ? "checked" : "";
+        questionBox.innerHTML += `
+          <label>
+            <input type="radio" name="option" value="${option}" ${checked} onclick="saveAnswer('${option}')"> ${option}
+          </label><br>
+        `;
+
+        }
+
+
+
+      
+
+        quizBox.appendChild(questionBox);
+ 
+    }
+//to stop the form from rendering
+
+function saveAnswer(answer) {
+      userAnswers[questionNumber] = answer;
+    }
+
+
+    function nextButton(){
+        if(questionNumber < arrayQuestions.length -1){
+            questionNumber++
+            showQuestion()
+        }
+        else{
+            alert('no more questions')
+        }
+    }
+
+    function prevButton() {
+        if(questionNumber > 0){
+            questionNumber --
+            showQuestion()
+        }
+        else{
+            alert('no more questions')
+        }
+        
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      for (let i = 0; i < arrayQuestions.length; i++) {
+        if (userAnswers[i] === arrayQuestions[i].answer) {
+          score++;
+        }
+      }
+
+      document.getElementById("score").innerText = `You scored ${score} out of ${arrayQuestions.length}`;
+    }
+
+
+
+
+    showQuestion()
+</script>
+
+</html>
